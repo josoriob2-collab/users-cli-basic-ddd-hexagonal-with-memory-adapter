@@ -156,7 +156,7 @@ sensibles). Los archivos se guardan en la carpeta `reportes/`, que esta excluida
 
 ## Modelo de datos
 
-- DER y modelo relacional (draw.io, hojas **DER** y **Modelo relacional**): `docs/CEA_Emisoras_DER_y_Modelo_Relacional.drawio`.
+- El diagrama entidad-relación (DER) y el modelo relacional se entregan mediante enlaces directos en el PDF de entrega del examen final.
 - DDL (11 tablas con llaves, restricciones e indices): `database/01_ddl_cea_emisoras.sql`.
 - DML (datos de prueba ficticios): `database/02_dml_datos_prueba.sql`.
 - `database/cea_emisoras_backup.sql` es el script de la unidad 3 (solo la tabla `radio`); la tabla `radio` del DDL es la misma.
