@@ -35,6 +35,7 @@ public class GuiCli {
     private static final int OPCION_ACTUALIZAR_RADIO = 7;
     private static final int OPCION_ELIMINAR_RADIO = 8;
     private static final int OPCION_SALIR = 9;
+    private static final int OPCION_REPORTES = 10;
     private static final String TEXTO_TITULO = "** EJEMPLO DE USO DE LISTAS Y HEXAGONAL **";
     private static final String TITULO_REGISTRO_USUARIO = "** INGRESE LOS DATOS DEL NUEVO USUARIO **";
     private static final String TITULO_REGISTRO_RADIO = "** INGRESE LOS DATOS DE LA NUEVA RADIO **";
@@ -50,6 +51,8 @@ public class GuiCli {
     private static final String TEXTO_OPCION_ACTUALIZAR_RADIO = "7 - Actualizar Radio";
     private static final String TEXTO_OPCION_ELIMINAR_RADIO = "8 - Eliminar Radio";
     private static final String TEXTO_OPCION_SALIR = "9 - Salir";
+    private static final String TEXTO_OPCION_REPORTES = "10 - Reportes y notificaciones del CEA";
+    private static final String MENSAJE_REPORTES_NO_DISPONIBLES = "Los reportes no estan disponibles.";
     private static final String TEXTO_SOLICITUD_OPCION = "Ingrese el numero de la opcion: ";
     private static final String SOLICITUD_ID = "ID: ";
     private static final String SOLICITUD_PASSWORD = "PASSWORD: ";
@@ -82,14 +85,24 @@ public class GuiCli {
     private final UsuarioControlador usuarioControlador;
     private final RadioControlador radioControlador;
     private final Scanner entrada;
+    private final ReportesCli reportesCli;
 
     public GuiCli(UsuarioControlador usuarioControlador, RadioControlador radioControlador) {
         this(usuarioControlador, radioControlador, new Scanner(System.in));
     }
 
     GuiCli(UsuarioControlador usuarioControlador, RadioControlador radioControlador, Scanner entrada) {
+        this(usuarioControlador, radioControlador, null, entrada);
+    }
+
+    public GuiCli(
+            UsuarioControlador usuarioControlador,
+            RadioControlador radioControlador,
+            ReportesCli reportesCli,
+            Scanner entrada) {
         this.usuarioControlador = usuarioControlador;
         this.radioControlador = radioControlador;
+        this.reportesCli = reportesCli;
         this.entrada = entrada;
     }
 
@@ -99,7 +112,7 @@ public class GuiCli {
             String valorIngresado = limpiarEntrada(entrada.nextLine());
             try {
                 int opcion = Integer.parseInt(valorIngresado);
-                if (opcion >= OPCION_AGREGAR_USUARIO && opcion <= OPCION_SALIR) {
+                if (opcion >= OPCION_AGREGAR_USUARIO && opcion <= OPCION_REPORTES) {
                     return opcion;
                 }
             } catch (NumberFormatException exception) {
@@ -123,6 +136,7 @@ public class GuiCli {
                     case OPCION_LISTAR_RADIOS -> mostrarTodasLasRadios();
                     case OPCION_ACTUALIZAR_RADIO -> actualizarRadio();
                     case OPCION_ELIMINAR_RADIO -> eliminarRadio();
+                    case OPCION_REPORTES -> abrirReportes();
                     case OPCION_SALIR -> continuar = false;
                 }
             } catch (UsuarioInvalidoException
@@ -136,6 +150,14 @@ public class GuiCli {
             }
         }
         System.out.println(MENSAJE_DESPEDIDA);
+    }
+
+    private void abrirReportes() {
+        if (reportesCli == null) {
+            System.out.println(MENSAJE_REPORTES_NO_DISPONIBLES);
+            return;
+        }
+        reportesCli.ejecutarAccion();
     }
 
     private void mostrarMenu() {
@@ -153,6 +175,7 @@ public class GuiCli {
         System.out.println(TEXTO_OPCION_ACTUALIZAR_RADIO);
         System.out.println(TEXTO_OPCION_ELIMINAR_RADIO);
         System.out.println(TEXTO_OPCION_SALIR);
+        System.out.println(TEXTO_OPCION_REPORTES);
         System.out.print(TEXTO_SOLICITUD_OPCION);
     }
 
