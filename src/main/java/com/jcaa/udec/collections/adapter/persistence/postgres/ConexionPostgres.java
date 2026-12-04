@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Optional;
+import java.util.Properties;
 
 public final class ConexionPostgres {
     private static final String VARIABLE_URL = "CEA_DB_URL";
@@ -12,6 +13,8 @@ public final class ConexionPostgres {
     private static final String URL_POR_DEFECTO = "jdbc:postgresql://localhost:5432/cea_emisoras";
     private static final String USUARIO_POR_DEFECTO = "postgres";
     private static final String PASSWORD_POR_DEFECTO = "postgres";
+    private static final String SEGUNDOS_ESPERA_CONEXION = "10";
+    private static final String SEGUNDOS_ESPERA_RESPUESTA = "30";
 
     private final String url;
     private final String usuario;
@@ -31,7 +34,12 @@ public final class ConexionPostgres {
     }
 
     public Connection obtenerConexion() throws SQLException {
-        return DriverManager.getConnection(url, usuario, password);
+        Properties propiedades = new Properties();
+        propiedades.setProperty("user", usuario);
+        propiedades.setProperty("password", password);
+        propiedades.setProperty("connectTimeout", SEGUNDOS_ESPERA_CONEXION);
+        propiedades.setProperty("socketTimeout", SEGUNDOS_ESPERA_RESPUESTA);
+        return DriverManager.getConnection(url, propiedades);
     }
 
     private static String leerVariable(String nombre, String valorPorDefecto) {
